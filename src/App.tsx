@@ -1,4 +1,7 @@
 import type { ComponentType } from 'react'
+import About from './components/About'
+import Background from './components/Background'
+import Contact from './components/Contact'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
 import Projects from './components/Projects'
@@ -10,6 +13,9 @@ import { sections } from './sections'
 const contents: Record<string, ComponentType> = {
   publication: Publication,
   projects: Projects,
+  about: About,
+  background: Background,
+  contact: Contact,
 }
 
 export default function App() {
@@ -22,7 +28,7 @@ export default function App() {
           const Content = contents[id]
           return (
             <Section key={id} id={id} title={label}>
-              {Content ? <Content /> : <p className="text-muted">Coming soon.</p>}
+              <Content />
             </Section>
           )
         })}
