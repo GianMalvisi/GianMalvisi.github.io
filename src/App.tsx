@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
+import Projects from './components/Projects'
 import Publication from './components/Publication'
 import Section from './components/Section'
 import { sections } from './sections'
@@ -8,6 +9,7 @@ import { sections } from './sections'
 // Component rendered inside each section, keyed by section id
 const contents: Record<string, ComponentType> = {
   publication: Publication,
+  projects: Projects,
 }
 
 export default function App() {
