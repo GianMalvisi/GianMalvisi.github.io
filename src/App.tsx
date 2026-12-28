@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { MotionConfig } from 'motion/react'
 import About from './components/About'
 import Background from './components/Background'
 import Contact from './components/Contact'
@@ -20,7 +21,8 @@ const contents: Record<string, ComponentType> = {
 
 export default function App() {
   return (
-    <>
+    // Honors the reduced motion setting of the operating system
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <main className="mx-auto max-w-5xl px-6">
         <Hero />
@@ -36,6 +38,6 @@ export default function App() {
       <footer className="border-t border-line py-8 text-center text-sm text-muted">
         © Gianluca Malvisi
       </footer>
-    </>
+    </MotionConfig>
   )
 }

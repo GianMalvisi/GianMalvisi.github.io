@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { motion } from 'motion/react'
 import { sections } from '../sections'
 import ThemeToggle from './ThemeToggle'
 
@@ -26,8 +27,8 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
-  const links = sections.map(({ id, label }) => (
-    <li key={id}>
+  const renderLinks = (underline: boolean) => sections.map(({ id, label }) => (
+    <li key={id} className="relative">
       <a
         href={`#${id}`}
         onClick={() => setOpen(false)}
@@ -36,6 +37,13 @@ export default function Navbar() {
       >
         {label}
       </a>
+      {/* The shared layoutId makes the line slide between links */}
+      {underline && active === id && (
+        <motion.span
+          layoutId="active-link"
+          className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent"
+        />
+      )}
     </li>
   ))
 
@@ -47,7 +55,7 @@ export default function Navbar() {
             Gianluca Malvisi
           </a>
           <div className="flex items-center gap-6">
-            <ul className="hidden gap-6 text-sm md:flex">{links}</ul>
+            <ul className="hidden gap-6 text-sm md:flex">{renderLinks(true)}</ul>
             <ThemeToggle />
             <button
               type="button"
@@ -62,7 +70,7 @@ export default function Navbar() {
           </div>
         </div>
         <ul id="mobile-menu" hidden={!open} className="pb-4 text-lg md:hidden">
-          {links}
+          {renderLinks(false)}
         </ul>
       </nav>
     </header>
