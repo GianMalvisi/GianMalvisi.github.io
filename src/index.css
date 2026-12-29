@@ -72,13 +72,18 @@
   }
 
   body {
-    @apply bg-bg text-text font-sans antialiased transition-colors;
+    @apply bg-bg text-text font-sans antialiased;
   }
 
   h1,
   h2,
   h3 {
     @apply font-display text-balance;
+  }
+
+  /* Set for one frame by ThemeToggle while the colors change */
+  [data-switching] * {
+    transition: none !important;
   }
 
   /* Honors the reduced motion setting of the operating system */

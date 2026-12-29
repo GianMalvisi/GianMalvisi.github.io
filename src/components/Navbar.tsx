@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { sections } from '../sections'
 import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+  const list = useRef<HTMLUListElement>(null)
+  const underline = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
     // Shrinks the observed area to a thin line at 40% of the viewport height,
@@ -25,37 +27,79 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  // Moves the underline below the active link
+  useLayoutEffect(() => {
+    const line = underline.current!
+    function place() {
+      const link = list.current!.querySelector<HTMLElement>('[aria-current]')
+      line.style.opacity = link ? '1' : '0'
+      if (!link) return
+      line.style.width = `${link.offsetWidth}px`
+      line.style.transform = `translateX(${link.offsetLeft}px)`
+    }
+    place()
+    // Link positions change with the viewport and once the web font has loaded
+    const observer = new ResizeObserver(place)
+    observer.observe(list.current!)
+    return () => observer.disconnect()
+  }, [active])
+
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-bg transition-colors">
+    <header className="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
       <nav aria-label="Main" className="wrap flex h-16 items-center justify-between">
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="menu"
-          className="-ml-3 h-11 cursor-pointer px-3 font-medium text-muted hover:text-text sm:hidden"
+        <a
+          href="#home"
+          onClick={() => setOpen(false)}
+          className="font-display text-xl font-bold"
         >
-          {open ? 'Close' : 'Menu'}
-        </button>
-        {/* One list for all sizes: a dropdown on phones, a row from sm up */}
-        <ul
-          id="menu"
-          className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full border-b border-line bg-bg px-2 pt-2 pb-5 text-xl sm:static sm:-ml-3 sm:flex sm:gap-1 sm:border-0 sm:p-0 sm:text-base`}
-        >
-          {sections.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                onClick={() => setOpen(false)}
-                aria-current={active === id ? 'location' : undefined}
-                className="block rounded-[10px] px-3 py-2.5 font-medium text-muted transition-colors hover:text-text aria-[current]:bg-surface aria-[current]:text-accent"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <ThemeToggle />
+          Gianluca Malvisi
+        </a>
+        <div className="flex items-center gap-3 sm:gap-6">
+          {/* One list for all sizes: a dropdown on phones, a row from md up */}
+          <ul
+            ref={list}
+            id="menu"
+            className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full border-b border-line bg-bg px-[max(5vw,1.25rem)] pt-2 pb-5 text-xl md:relative md:inset-auto md:flex md:gap-6 md:border-0 md:bg-transparent md:p-0 md:text-[15px]`}
+          >
+            {sections.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={active === id ? 'location' : undefined}
+                  className="block py-2.5 text-muted transition-colors hover:text-text aria-[current]:text-accent"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+            <li
+              ref={underline}
+              aria-hidden
+              className="absolute bottom-0 left-0 hidden h-0.5 rounded-full bg-accent transition-[transform,width,opacity] duration-350 ease-out md:block"
+            />
+          </ul>
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="-mr-3 grid size-11 cursor-pointer place-items-center md:hidden"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden
+              className="size-6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+            </svg>
+          </button>
+        </div>
       </nav>
     </header>
   )
