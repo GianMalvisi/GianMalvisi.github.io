@@ -8,7 +8,7 @@ type SectionInfo = {
 // Single source for the section order, used by both the page and the menu
 export const sections: SectionInfo[] = [
   { id: 'about', label: 'About', ownTitle: true },
-  { id: 'publication', label: 'Publication' },
+  { id: 'publication', label: 'Publication', ownTitle: true },
   { id: 'projects', label: 'Projects' },
   { id: 'background', label: 'Background' },
   { id: 'contact', label: 'Contact' },

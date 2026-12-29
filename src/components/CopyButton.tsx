@@ -1,30 +1,32 @@
 import { useState } from 'react'
-import { Check, Copy } from 'lucide-react'
 
 type Props = { text: string; label: string }
 
 export default function CopyButton({ text, label }: Props) {
-  const [copied, setCopied] = useState(false)
+  const [message, setMessage] = useState(label)
 
   async function copy() {
     // Rejected when the browser denies clipboard access
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setMessage('Copied')
     } catch {
-      setCopied(false)
+      setMessage('Copy failed')
     }
+    setTimeout(() => setMessage(label), 2000)
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line px-5 py-3 transition-colors hover:border-accent"
-    >
-      {copied ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
-      <span aria-live="polite">{copied ? 'Copied' : label}</span>
+    <button type="button" onClick={copy} className="button justify-center">
+      {/* The hidden label keeps the width fixed while the message changes */}
+      <span className="grid">
+        <span aria-live="polite" className="col-start-1 row-start-1 text-center">
+          {message}
+        </span>
+        <span aria-hidden className="invisible col-start-1 row-start-1">
+          {label}
+        </span>
+      </span>
     </button>
   )
 }
