@@ -3,8 +3,15 @@ export const publication = {
     'EAGLE: Egocentric Automated Gaze-driven Lifting of Entities for 3D Segmentation',
   authors: ['Gianluca Malvisi', 'Simone Melzi', 'Alessandro Riva'],
   venue: 'Eurographics STAG 2026',
-  summary:
-    'Smart glasses record what a person sees and where their eyes rest. EAGLE uses that gaze to pick out the object they are looking at and rebuild it as a 3D model, with nobody marking anything by hand.',
+  // The name of the glasses links to their page, in the middle of the summary
+  summary: {
+    start: 'EAGLE extracts 3D models of individual objects from video recorded with',
+    glasses: {
+      name: "Meta's Project Aria",
+      url: 'https://www.projectaria.com/glasses/',
+    },
+    end: 'smart glasses. It uses eye tracking to identify the object the wearer is looking at, follows it through the video and isolates it in a 3D reconstruction of the scene, with no manual selection.',
+  },
   // Publisher page. The DOI (10.2312/stag.20261011) does not resolve yet:
   // the publisher registered the page under a handle without the dot
   paperUrl: 'https://diglib.eg.org/items/61d684e4-4561-4d79-9831-739ac2ce9782',

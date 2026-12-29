@@ -16,7 +16,7 @@ export const frame = '/eagle/frame.jpg'
 export const objects: SceneObject[] = [
   {
     name: 'Action figure',
-    outcome: 'Followed all the way through, so it comes out complete.',
+    outcome: 'Tracked throughout the recording and fully reconstructed.',
     x: 48,
     y: 82.4,
     radius: 10.2,
@@ -24,7 +24,7 @@ export const objects: SceneObject[] = [
   },
   {
     name: 'Garden gnome',
-    outcome: 'The camera lost sight of it, so only part of it comes out.',
+    outcome: 'Partially reconstructed, as it was not always in view.',
     x: 24.2,
     y: 68.2,
     radius: 9.3,
@@ -32,7 +32,7 @@ export const objects: SceneObject[] = [
   },
   {
     name: 'Toy forklift',
-    outcome: 'Looked at too briefly, so EAGLE leaves it out.',
+    outcome: 'Not reconstructed, as it was observed too briefly.',
     x: 63.9,
     y: 59.8,
     radius: 4.7,
@@ -40,7 +40,7 @@ export const objects: SceneObject[] = [
   },
   {
     name: 'Toy cat',
-    outcome: 'Looked at too briefly, so EAGLE leaves it out.',
+    outcome: 'Not reconstructed, as it was observed too briefly.',
     x: 48.4,
     y: 54.2,
     radius: 2.9,

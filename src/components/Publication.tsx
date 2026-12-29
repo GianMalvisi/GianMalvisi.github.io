@@ -19,7 +19,16 @@ export default function Publication() {
         {coauthors.join(', ')}
       </p>
       <p className="mt-6 max-w-[62ch] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-relaxed">
-        {summary}
+        {summary.start}{' '}
+        <a
+          href={summary.glasses.url}
+          target="_blank"
+          rel="noreferrer"
+          className="underline hover:text-accent"
+        >
+          {summary.glasses.name}
+        </a>{' '}
+        {summary.end}
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
         <a

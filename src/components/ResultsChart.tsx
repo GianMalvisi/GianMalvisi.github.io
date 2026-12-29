@@ -27,8 +27,8 @@ export default function ResultsChart() {
             {wins} of {scenes.length}
           </h3>
           <p className="mt-2.5 max-w-[44ch] text-xl">
-            test scenes where EAGLE beats SA3D, the state-of-the-art method. The scenes
-            come from the public{' '}
+            test scenes in which EAGLE achieves a higher F-score than SA3D, an existing
+            3D segmentation method. The scenes come from the public{' '}
             <a
               href="https://explorer.projectaria.com/dtc"
               target="_blank"
@@ -108,8 +108,8 @@ export default function ResultsChart() {
         <p className="mt-3.5 text-[15px] text-muted">{metric.description}</p>
       </div>
       <p className="mt-5 text-[15px] text-muted">
-        On this dataset the starting point on each object was placed by hand instead of by
-        gaze. The full gaze version was tested on our own recording, shown above.
+        In this comparison, objects were selected with manually placed points instead of
+        gaze. The complete gaze-driven pipeline was tested on the recording shown above.
       </p>
     </div>
   )

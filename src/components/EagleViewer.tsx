@@ -130,7 +130,7 @@ export default function EagleViewer() {
             }}
           />
         </svg>
-        <figcaption className={caption}>Look at an object in the recording</figcaption>
+        <figcaption className={caption}>Select an object in the recording</figcaption>
       </figure>
 
       <figure className={panel}>
