@@ -1,10 +1,10 @@
 type Project = {
+  // Also the key of the illustration in projectArt
+  id: string
   title: string
-  kind: string
   description: string
-  role: string
-  tags: string[]
-  // Path of a file in public/, e.g. '/spoonful.jpg'. Empty shows a placeholder
+  details: string
+  // Path of a file in public/, e.g. '/spoonful.jpg'. Empty shows the illustration
   image: string
   // Empty hides the link
   codeUrl: string
@@ -12,30 +12,29 @@ type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'spoonful',
     title: 'Spoonful',
-    kind: 'Cloud recipe app, group project',
     description:
-      'A web app to share, rate and comment on recipes, running on Google Kubernetes Engine.',
-    role: 'I built the Firestore database, the sign-in flow and the access rules, and deployed the app to the cluster.',
-    tags: ['React', 'Firebase', 'Docker', 'Kubernetes'],
+      'A web app to share, rate and comment on recipes, running on Google Kubernetes Engine. I built the database, sign-in and access rules, then deployed it to the cluster.',
+    details: 'Group project with React, Firebase, Docker and Kubernetes',
     image: '',
     codeUrl: '',
   },
   {
+    id: 'orma',
     title: 'Orma',
-    kind: 'Android app, team of 4',
-    description: 'A mobile app that helps pet owners keep track of health schedules.',
-    role: 'I worked on the interface components and on local data storage.',
-    tags: ['Java', 'Android'],
+    description:
+      'An Android app that helps pet owners keep track of health schedules. I worked on the interface and on local storage.',
+    details: 'Team of four, Java and Android Studio',
     image: '',
     codeUrl: '',
   },
   {
+    id: 'infomovie',
     title: 'Infomovie',
-    kind: 'Full-stack web app',
-    description: 'A portal to browse and manage a relational movie database.',
-    role: 'I designed the responsive interface and the backend validation for database updates.',
-    tags: ['PHP', 'MySQL', 'JavaScript'],
+    description:
+      'A portal to browse and manage a relational movie database. I designed the responsive interface and the backend validation.',
+    details: 'PHP, MySQL and JavaScript',
     image: '',
     codeUrl: '',
   },

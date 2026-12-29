@@ -13,10 +13,16 @@
   --accent: #f2a93b;
   /* Neutral fills for controls and chart bars */
   --track: #1f262e;
+  --art-shade: #28313b;
+  --art-light: #8291a1;
+  --art-screen: #e9ecef;
+  --art-frame: #0d1014;
+  --art-lines: #c5ccd3;
   --bar: #4b5866;
   /* Same in both themes: amber fills always carry dark text */
   --amber: #f2a93b;
   --on-amber: #14181d;
+  --amber-dark: #c9822a;
 }
 
 [data-theme='light'] {
@@ -28,6 +34,11 @@
   --muted: #57606a;
   --accent: #9a5200;
   --track: #e4e8ec;
+  --art-shade: #d6dce1;
+  --art-light: #6d7c8b;
+  --art-screen: #ffffff;
+  --art-frame: #29323b;
+  --art-lines: #d3d9de;
   --bar: #8d9aa7;
 }
 
@@ -86,5 +97,26 @@
 
   .button-primary {
     @apply border-amber bg-amber text-on-amber;
+  }
+
+  .art .move {
+    transform-box: fill-box;
+    transform-origin: center;
+    /* Overshoots slightly, like a spring */
+    transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  [data-open='true'] .art {
+    .swing {
+      transform: rotate(-14deg) translateY(-6px);
+    }
+
+    .lift {
+      transform: translateY(-10px) rotate(3deg);
+    }
+
+    .grow {
+      transform: scale(1.1);
+    }
   }
 }
