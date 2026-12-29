@@ -54,6 +54,7 @@
   --color-bar: var(--bar);
   --color-amber: var(--amber);
   --color-on-amber: var(--on-amber);
+  --color-amber-dark: var(--amber-dark);
   --font-sans: 'Onest Variable', sans-serif;
   --font-display: 'Gabarito Variable', sans-serif;
 }

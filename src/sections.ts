@@ -11,5 +11,5 @@ export const sections: SectionInfo[] = [
   { id: 'publication', label: 'Publication', ownTitle: true },
   { id: 'projects', label: 'Projects' },
   { id: 'background', label: 'Background' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'contact', label: 'Contact', ownTitle: true },
 ]
