@@ -1,4 +1,5 @@
 import { publication } from '../content/publication'
+import EagleViewer from './EagleViewer'
 import ResultsChart from './ResultsChart'
 
 export default function Publication() {
@@ -33,6 +34,7 @@ export default function Publication() {
           See the code
         </a>
       </div>
+      <EagleViewer />
       <ResultsChart />
     </article>
   )

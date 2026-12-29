@@ -109,7 +109,7 @@ export default function ResultsChart() {
       </div>
       <p className="mt-5 text-[15px] text-muted">
         On this dataset the starting point on each object was placed by hand instead of by
-        gaze.
+        gaze. The full gaze version was tested on our own recording, shown above.
       </p>
     </div>
   )
