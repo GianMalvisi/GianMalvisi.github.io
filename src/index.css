@@ -81,6 +81,15 @@
     @apply font-display text-balance;
   }
 
+  /* Honors the reduced motion setting of the operating system */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   /* Visible focus ring for keyboard navigation */
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-accent;
