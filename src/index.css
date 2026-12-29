@@ -1,16 +1,19 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/onest';
 
 /* Raw color values, swapped by the data-theme attribute on <html> */
 :root {
   color-scheme: dark;
   --bg: #0d1014;
   --surface: #151a20;
-  --line: #28303a;
+  --line: #2b343e;
   --text: #e9ecef;
   --muted: #9ba5b0;
   --accent: #f2a93b;
+  /* Same in both themes: amber fills always carry dark text */
+  --amber: #f2a93b;
+  --on-amber: #14181d;
 }
 
 [data-theme='light'] {
@@ -31,8 +34,10 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --font-sans: 'Geist Variable', sans-serif;
-  --font-mono: 'Geist Mono Variable', monospace;
+  --color-amber: var(--amber);
+  --color-on-amber: var(--on-amber);
+  --font-sans: 'Onest Variable', sans-serif;
+  --font-display: 'Gabarito Variable', sans-serif;
 }
 
 @layer base {
@@ -43,6 +48,12 @@
 
   body {
     @apply bg-bg text-text font-sans antialiased transition-colors;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
   }
 
   /* Visible focus ring for keyboard navigation */
