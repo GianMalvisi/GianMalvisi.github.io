@@ -22,7 +22,7 @@ export default function Hero() {
       initial="hidden"
       animate="visible"
       // Fills the viewport below the 4rem navbar
-      className="flex min-h-[calc(100dvh-4rem)] scroll-mt-16 flex-col items-start justify-center gap-6 py-16"
+      className="wrap flex min-h-[calc(100dvh-4rem)] scroll-mt-16 flex-col items-start justify-center gap-6 py-16"
     >
       <motion.h1 variants={item} className="text-5xl font-semibold tracking-tight sm:text-7xl">
         Gianluca Malvisi

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
 
 type Theme = 'dark' | 'light'
 
@@ -23,10 +22,9 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${next} theme`}
-      className="-m-2 cursor-pointer p-2 text-muted transition-colors hover:text-accent"
+      className="-mr-3 h-11 cursor-pointer px-3 font-medium text-muted transition-colors hover:text-text"
     >
-      {next === 'light' ? <Sun size={20} /> : <Moon size={20} />}
+      {next === 'light' ? 'Light mode' : 'Dark mode'}
     </button>
   )
 }

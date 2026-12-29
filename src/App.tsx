@@ -12,9 +12,9 @@ import { sections } from './sections'
 
 // Component rendered inside each section, keyed by section id
 const contents: Record<string, ComponentType> = {
+  about: About,
   publication: Publication,
   projects: Projects,
-  about: About,
   background: Background,
   contact: Contact,
 }
@@ -24,19 +24,24 @@ export default function App() {
     // Honors the reduced motion setting of the operating system
     <MotionConfig reducedMotion="user">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6">
+      <main>
         <Hero />
-        {sections.map(({ id, label }) => {
+        {sections.map(({ id, label }, index) => {
           const Content = contents[id]
           return (
-            <Section key={id} id={id} title={label}>
+            <Section key={id} id={id} title={label} raised={index % 2 === 0}>
               <Content />
             </Section>
           )
         })}
       </main>
-      <footer className="border-t border-line py-8 text-center text-sm text-muted">
-        © Gianluca Malvisi
+      <footer className="border-t border-line py-6 text-muted">
+        <div className="wrap flex justify-between gap-6">
+          <span>Gianluca Malvisi</span>
+          <a href="#home" className="underline hover:text-text">
+            Back to top
+          </a>
+        </div>
       </footer>
     </MotionConfig>
   )

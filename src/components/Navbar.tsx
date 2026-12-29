@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
-import { motion } from 'motion/react'
 import { sections } from '../sections'
 import ThemeToggle from './ThemeToggle'
 
@@ -27,51 +25,37 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
-  const renderLinks = (underline: boolean) => sections.map(({ id, label }) => (
-    <li key={id} className="relative">
-      <a
-        href={`#${id}`}
-        onClick={() => setOpen(false)}
-        aria-current={active === id ? 'location' : undefined}
-        className="block py-2 text-muted transition-colors hover:text-text aria-[current]:text-accent"
-      >
-        {label}
-      </a>
-      {/* The shared layoutId makes the line slide between links */}
-      {underline && active === id && (
-        <motion.span
-          layoutId="active-link"
-          className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent"
-        />
-      )}
-    </li>
-  ))
-
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
-      <nav aria-label="Main" className="mx-auto max-w-5xl px-6">
-        <div className="flex h-16 items-center justify-between">
-          <a href="#home" onClick={() => setOpen(false)} className="font-semibold">
-            Gianluca Malvisi
-          </a>
-          <div className="flex items-center gap-6">
-            <ul className="hidden gap-6 text-sm md:flex">{renderLinks(true)}</ul>
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              className="-m-2 cursor-pointer p-2 md:hidden"
-            >
-              {open ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-        </div>
-        <ul id="mobile-menu" hidden={!open} className="pb-4 text-lg md:hidden">
-          {renderLinks(false)}
+    <header className="sticky top-0 z-10 border-b border-line bg-bg transition-colors">
+      <nav aria-label="Main" className="wrap flex h-16 items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="menu"
+          className="-ml-3 h-11 cursor-pointer px-3 font-medium text-muted hover:text-text sm:hidden"
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+        {/* One list for all sizes: a dropdown on phones, a row from sm up */}
+        <ul
+          id="menu"
+          className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full border-b border-line bg-bg px-2 pt-2 pb-5 text-xl sm:static sm:-ml-3 sm:flex sm:gap-1 sm:border-0 sm:p-0 sm:text-base`}
+        >
+          {sections.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                onClick={() => setOpen(false)}
+                aria-current={active === id ? 'location' : undefined}
+                className="block rounded-[10px] px-3 py-2.5 font-medium text-muted transition-colors hover:text-text aria-[current]:bg-surface aria-[current]:text-accent"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
+        <ThemeToggle />
       </nav>
     </header>
   )

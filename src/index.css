@@ -40,6 +40,12 @@
   --font-display: 'Gabarito Variable', sans-serif;
 }
 
+/* Shared page width, so the navbar and every section line up */
+@utility wrap {
+  width: min(100% - max(10vw, 2.5rem), 77.5rem);
+  margin-inline: auto;
+}
+
 @layer base {
   /* Smooth anchor scrolling, disabled for users who prefer reduced motion */
   html {

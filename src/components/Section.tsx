@@ -1,24 +1,20 @@
 import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
 
-type Props = { id: string; title: string; children: ReactNode }
+type Props = { id: string; title: string; raised: boolean; children: ReactNode }
 
-export default function Section({ id, title, children }: Props) {
+export default function Section({ id, title, raised, children }: Props) {
   return (
     // scroll-mt offsets the sticky navbar when jumping to an anchor
-    <section id={id} className="scroll-mt-16 border-t border-line py-20 sm:py-28">
-      {/* Animating an inner element keeps the anchor position unaffected */}
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-      >
-        <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">
+    <section
+      id={id}
+      className={`scroll-mt-16 py-[clamp(3.5rem,8vw,7rem)] ${raised ? 'bg-surface' : ''}`}
+    >
+      <div className="wrap">
+        <h2 className="mb-10 text-[clamp(2.25rem,5.4vw,3.75rem)] leading-none font-bold">
           {title}
         </h2>
         {children}
-      </motion.div>
+      </div>
     </section>
   )
 }
