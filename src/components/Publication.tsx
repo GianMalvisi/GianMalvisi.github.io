@@ -1,4 +1,5 @@
 import { publication } from '../content/publication'
+import ResultsChart from './ResultsChart'
 
 export default function Publication() {
   const { title, authors, venue, summary, paperUrl, codeUrl } = publication
@@ -32,6 +33,7 @@ export default function Publication() {
           See the code
         </a>
       </div>
+      <ResultsChart />
     </article>
   )
 }
