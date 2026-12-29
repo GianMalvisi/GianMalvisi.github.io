@@ -69,6 +69,10 @@
 }
 
 @layer components {
+  .section-title {
+    @apply text-[clamp(2.25rem,5.4vw,3.75rem)] leading-none font-bold;
+  }
+
   .button {
     @apply inline-flex min-h-12 cursor-pointer items-center rounded-[14px] border-[1.5px] border-line px-[22px] font-semibold transition hover:border-amber motion-safe:hover:-translate-y-0.75;
   }

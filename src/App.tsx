@@ -26,10 +26,15 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        {sections.map(({ id, label }, index) => {
+        {sections.map(({ id, label, ownTitle }, index) => {
           const Content = contents[id]
           return (
-            <Section key={id} id={id} title={label} raised={index % 2 === 0}>
+            <Section
+              key={id}
+              id={id}
+              title={ownTitle ? undefined : label}
+              raised={index % 2 === 0}
+            >
               <Content />
             </Section>
           )

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-type Props = { id: string; title: string; raised: boolean; children: ReactNode }
+type Props = { id: string; title?: string; raised: boolean; children: ReactNode }
 
 export default function Section({ id, title, raised, children }: Props) {
   return (
@@ -10,9 +10,7 @@ export default function Section({ id, title, raised, children }: Props) {
       className={`scroll-mt-16 py-[clamp(3.5rem,8vw,7rem)] ${raised ? 'bg-surface' : ''}`}
     >
       <div className="wrap">
-        <h2 className="mb-10 text-[clamp(2.25rem,5.4vw,3.75rem)] leading-none font-bold">
-          {title}
-        </h2>
+        {title && <h2 className="section-title mb-10">{title}</h2>}
         {children}
       </div>
     </section>

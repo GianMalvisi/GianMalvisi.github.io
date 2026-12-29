@@ -1,6 +1,13 @@
+type SectionInfo = {
+  id: string
+  label: string
+  // Set when the component places its own title inside its layout
+  ownTitle?: boolean
+}
+
 // Single source for the section order, used by both the page and the menu
-export const sections = [
-  { id: 'about', label: 'About' },
+export const sections: SectionInfo[] = [
+  { id: 'about', label: 'About', ownTitle: true },
   { id: 'publication', label: 'Publication' },
   { id: 'projects', label: 'Projects' },
   { id: 'background', label: 'Background' },
