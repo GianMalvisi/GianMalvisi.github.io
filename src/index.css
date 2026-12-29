@@ -67,3 +67,13 @@
     @apply outline-2 outline-offset-4 outline-accent;
   }
 }
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-12 cursor-pointer items-center rounded-[14px] border-[1.5px] border-line px-[22px] font-semibold transition hover:border-amber motion-safe:hover:-translate-y-0.75;
+  }
+
+  .button-primary {
+    @apply border-amber bg-amber text-on-amber;
+  }
+}
