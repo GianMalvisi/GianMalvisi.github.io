@@ -91,7 +91,7 @@ export default function Hero() {
         </h1>
         <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
           <p className="font-display text-[clamp(1.5rem,3.2vw,2.625rem)] leading-tight font-medium text-muted">
-            Software developer in London
+            Software Developer in London
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="#projects" className="button button-primary">

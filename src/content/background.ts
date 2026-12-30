@@ -14,63 +14,72 @@ export const milestones: Milestone[] = [
   {
     start: '2021-06',
     end: '2021-07',
-    title: 'Industrial wiring intern',
+    title: 'Internship in Industrial Wiring',
     place: 'Elettrica Systems',
-    details: 'Assembled electrical control panels from technical drawings.',
+    details:
+      'Assembled industrial electrical panels and wired their control circuits, working from technical schematics.',
   },
   {
     start: '2022-06',
     end: '2022-07',
-    title: 'IT support intern',
+    title: 'Internship in IT Support',
     place: 'Project Informatica',
-    details: 'Found and fixed hardware and software faults on company workstations.',
+    details:
+      'Diagnosed and repaired hardware and operating system faults on company workstations, and installed updates.',
   },
   {
     start: '2022-06',
     end: '2026-09',
     shift: 3,
-    title: 'Sports educator and staff coordinator',
+    title: 'Sports Educator and Staff Coordinator',
     place: 'Black Eagles Rugby',
-    details: 'Ran training for groups aged 6 to 13, working with parents and staff.',
+    details:
+      'Coordinated training programmes and schedules for groups aged 6 to 13, working with parents and staff.',
   },
   {
     start: '2023-06',
-    title: 'Technical diploma in computer science',
+    title: 'Diploma in Informatica',
     place: 'Istituto Marconi, Dalmine',
-    details: 'Final mark 94 out of 100.',
+    details:
+      'Five years on the fundamentals: programming, databases, operating systems and networks. Final mark 94/100.',
   },
   {
     start: '2023-10',
     end: '2026-07',
     title: 'BSc in Computer Science',
     place: 'University of Milano-Bicocca',
-    details: 'Algorithms, software design, databases and maths.',
+    details:
+      'Core training in algorithms, software design, databases, calculus, linear algebra, probability and statistics.',
   },
   {
     start: '2026-07',
     shift: -1,
     title: 'Graduated in Computer Science',
     place: 'University of Milano-Bicocca',
-    details: '103 out of 110, a UK 2:1. My thesis led to the EAGLE paper.',
+    details:
+      'Final mark 103/110, equivalent to a UK 2:1. My thesis on gaze-driven 3D segmentation became the EAGLE paper.',
   },
   {
     start: '2026-09',
     end: '2027-09',
     title: 'MSc in Advanced Computer Science',
     place: 'Queen Mary University of London',
-    details: 'Focus on cloud computing and security.',
+    details:
+      'Modules in cloud computing, security and authentication, human-computer interaction and Bayesian risk analysis.',
   },
   {
     start: '2026-11',
     shift: 1,
     title: 'EAGLE published',
     place: 'Eurographics STAG 2026',
-    details: 'First author of a peer-reviewed paper.',
+    details:
+      'First author of a peer-reviewed paper on extracting 3D objects from smart glasses video using eye tracking.',
   },
   {
     start: '2027-09',
-    title: 'MSc complete',
+    title: 'MSc graduation',
     place: 'Queen Mary University of London',
-    details: 'From here, a graduate role in the UK.',
+    details:
+      'Expected completion of the degree, concluding with an individual research project and a written dissertation.',
   },
 ]

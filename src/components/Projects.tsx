@@ -53,7 +53,7 @@ export default function Projects() {
                 // Hidden cards must not receive keyboard focus on wide screens
                 className="mt-3 inline-block font-semibold text-accent hover:underline sm:invisible sm:group-data-[open=true]:visible"
               >
-                View code
+                Explore code
               </a>
             )}
           </div>

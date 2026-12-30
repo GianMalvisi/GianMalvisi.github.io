@@ -95,7 +95,7 @@ export default function Background() {
         onPointerDown={(event) => (swipeStart.current = event.clientX)}
         onPointerUp={endSwipe}
         onPointerCancel={() => (swipeStart.current = null)}
-        className="relative h-77 cursor-grab touch-pan-y select-none"
+        className="relative h-91 sm:h-77 cursor-grab touch-pan-y select-none"
       >
         {items.map(({ title, place, details, when, future }, index) => {
           const offset = index - selected
@@ -106,7 +106,7 @@ export default function Background() {
               key={title}
               data-index={index}
               aria-hidden={offset !== 0}
-              className={`absolute top-3 left-1/2 -ml-[min(13.75rem,39vw)] h-68 w-[min(27.5rem,78vw)] rounded-[26px] bg-surface p-7 transition-[transform,opacity,border-color] ${spring} ${
+              className={`absolute top-3 left-1/2 -ml-[min(13.75rem,39vw)] h-82 w-[min(27.5rem,78vw)] rounded-[26px] bg-surface p-6 sm:h-68 sm:p-7 transition-[transform,opacity,border-color] ${spring} ${
                 future ? 'border-2 border-dashed' : 'border'
               } ${offset === 0 ? 'border-amber' : 'border-line'}`}
               style={{

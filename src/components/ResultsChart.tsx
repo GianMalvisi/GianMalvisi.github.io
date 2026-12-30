@@ -2,8 +2,13 @@ import { useState } from 'react'
 import { metrics, scenes } from '../content/results'
 import type { MetricId } from '../content/results'
 
-// Counted on the F-score, as in the paper
-const wins = scenes.filter(({ eagle, sa3d }) => eagle.surface > sa3d.surface).length
+// Scenes where EAGLE is ahead on all three metrics. For the error, lower is better
+const wins = scenes.filter(
+  ({ eagle, sa3d }) =>
+    eagle.surface > sa3d.surface &&
+    eagle.volume > sa3d.volume &&
+    eagle.error < sa3d.error,
+).length
 
 function average(method: 'eagle' | 'sa3d', metric: MetricId) {
   return scenes.reduce((sum, scene) => sum + scene[method][metric], 0) / scenes.length
@@ -27,8 +32,16 @@ export default function ResultsChart() {
             {wins} of {scenes.length}
           </h3>
           <p className="mt-2.5 max-w-[44ch] text-xl">
-            test scenes in which EAGLE achieves a higher F-score than SA3D, an existing
-            3D segmentation method. The scenes come from the public{' '}
+            test scenes in which EAGLE outperforms the baseline,{' '}
+            <a
+              href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/525d24400247f884c3419b0b7b1c4829-Abstract-Conference.html"
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-accent"
+            >
+              SA3D
+            </a>
+            , on every metric. The scenes come from the public{' '}
             <a
               href="https://explorer.projectaria.com/dtc"
               target="_blank"
@@ -109,7 +122,7 @@ export default function ResultsChart() {
       </div>
       <p className="mt-5 text-[15px] text-muted">
         In this comparison, objects were selected with manually placed points instead of
-        gaze. The complete gaze-driven pipeline was tested on the recording shown above.
+        gaze. The complete gaze-driven pipeline was tested on custom recordings.
       </p>
     </div>
   )

@@ -7,6 +7,7 @@ import Navbar from './components/Navbar'
 import Projects from './components/Projects'
 import Publication from './components/Publication'
 import Section from './components/Section'
+import { links } from './links'
 import { sections } from './sections'
 
 // Component rendered inside each section, keyed by section id
@@ -17,6 +18,8 @@ const contents: Record<string, ComponentType> = {
   background: Background,
   contact: Contact,
 }
+
+const year = new Date().getFullYear()
 
 export default function App() {
   return (
@@ -39,10 +42,35 @@ export default function App() {
         })}
       </main>
       <footer className="border-t border-line py-6 text-muted">
-        <div className="wrap flex justify-between gap-6">
-          <span>Gianluca Malvisi</span>
-          <a href="#home" className="underline hover:text-text">
-            Back to top
+        <div className="wrap flex items-center gap-x-6">
+          <p className="flex flex-1 flex-wrap justify-between gap-x-6 gap-y-1">
+            <span>© {year} Gianluca Malvisi</span>
+            <a
+              href={links.siteCode}
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-accent"
+            >
+              View on GitHub
+            </a>
+          </p>
+          <a
+            href="#home"
+            aria-label="Back to top"
+            className="grid size-11 flex-none place-items-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
           </a>
         </div>
       </footer>

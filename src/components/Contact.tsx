@@ -11,9 +11,11 @@ export default function Contact() {
           <h2 className="text-[clamp(2.25rem,5vw,3.75rem)] leading-none font-bold">
             Contact me
           </h2>
-          <p className="max-w-[34ch] text-lg leading-relaxed">
-            {contact.message}
-          </p>
+          <div className="max-w-[34ch] text-lg text-balance leading-relaxed">
+            {contact.message.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
         </div>
         <div className="border-t-2 border-[#c5ccd3] p-[clamp(1.25rem,3vw,2.25rem)] sm:border-t-0 sm:border-l-2">
           <Stamp className="mb-5 ml-auto w-44" />

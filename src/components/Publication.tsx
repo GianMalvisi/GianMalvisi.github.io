@@ -40,7 +40,7 @@ export default function Publication() {
           Read the paper
         </a>
         <a href={codeUrl} target="_blank" rel="noreferrer" className="button">
-          See the code
+          Explore code
         </a>
       </div>
       <EagleViewer />

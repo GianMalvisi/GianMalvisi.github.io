@@ -15,8 +15,8 @@ export const projects: Project[] = [
     id: 'spoonful',
     title: 'Spoonful',
     description:
-      'A web app to share, rate and comment on recipes, running on Google Kubernetes Engine. I built the database, sign-in and access rules, then deployed it to the cluster.',
-    details: 'Group project with React, Firebase, Docker and Kubernetes',
+      'A community recipe book. Anyone can search for recipes, or enter the ingredients they have and see what to cook. Signed-in users vote, comment and save their favourites, while chefs publish their own recipes.',
+    details: 'React, Firebase, Docker and Google Kubernetes Engine',
     image: '',
     codeUrl: '',
   },
@@ -24,8 +24,8 @@ export const projects: Project[] = [
     id: 'orma',
     title: 'Orma',
     description:
-      'An Android app that helps pet owners keep track of health schedules. I worked on the interface and on local storage.',
-    details: 'Team of four, Java and Android Studio',
+      'A shared diary for families with dogs and cats. Everyone at home can follow the health record, weight and mood of each pet, and plan walks, grooming and vet visits in one calendar.',
+    details: 'Java, Android Studio, Firebase and Room',
     image: '',
     codeUrl: '',
   },
@@ -33,8 +33,8 @@ export const projects: Project[] = [
     id: 'infomovie',
     title: 'Infomovie',
     description:
-      'A portal to browse and manage a relational movie database. I designed the responsive interface and the backend validation.',
-    details: 'PHP, MySQL and JavaScript',
+      'A website for film lovers. Users can look up films, rate them, keep private reviews, chat in the comments and save titles to their favourites or to a watch later list.',
+    details: 'PHP, MySQL, JavaScript, Tailwind and AWS Lightsail',
     image: '',
     codeUrl: '',
   },
