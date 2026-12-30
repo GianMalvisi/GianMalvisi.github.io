@@ -97,7 +97,7 @@ export default function Background() {
         onPointerCancel={() => (swipeStart.current = null)}
         className="relative h-91 sm:h-77 cursor-grab touch-pan-y select-none"
       >
-        {items.map(({ title, place, details, when, future }, index) => {
+        {items.map(({ title, place, url, details, when, future }, index) => {
           const offset = index - selected
           // Cards further than two places away wait, hidden, at the edges
           const slot = Math.max(-2, Math.min(2, offset))
@@ -120,7 +120,22 @@ export default function Background() {
                 <h3 className="text-[clamp(1.375rem,3vw,1.875rem)] leading-tight font-bold">
                   {title}
                 </h3>
-                <p className="mt-1.5 text-muted">{place}</p>
+                <p className="mt-1.5 text-muted">
+                  {/* Side cards stay plain, so a click on them only selects them */}
+                  {url && offset === 0 ? (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      draggable={false}
+                      className="underline hover:text-accent"
+                    >
+                      {place}
+                    </a>
+                  ) : (
+                    place
+                  )}
+                </p>
                 <p className="mt-2">{details}</p>
               </div>
             </article>
@@ -185,7 +200,6 @@ export default function Background() {
           style={{ left: percent(handle) }}
         />
       </div>
-      <p className="mt-5 text-[15px] text-muted">Drag along the line, or pick a card.</p>
     </>
   )
 }

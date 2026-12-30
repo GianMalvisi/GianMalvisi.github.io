@@ -15,7 +15,7 @@ export const projects: Project[] = [
     id: 'spoonful',
     title: 'Spoonful',
     description:
-      'A community recipe book. Anyone can search for recipes, or enter the ingredients they have and see what to cook. Signed-in users vote, comment and save their favourites, while chefs publish their own recipes.',
+      'A community recipe book with a base collection from an external API. Anyone can search it or find dishes by ingredient, signed-in users vote, comment and save their favourites, and chefs publish their own recipes.',
     details: 'React, Firebase, Docker and Google Kubernetes Engine',
     image: '',
     codeUrl: '',
