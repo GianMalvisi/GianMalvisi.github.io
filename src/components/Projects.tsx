@@ -3,13 +3,35 @@ import type { CSSProperties } from 'react'
 import { projects } from '../content/projects'
 import { projectArt } from './projectArt'
 
+type DescriptionProps = Pick<(typeof projects)[number], 'description' | 'link'>
+
+function Description({ description, link }: DescriptionProps) {
+  if (!link) return description
+  const [before, after] = description.split(link.text)
+  return (
+    <>
+      {before}
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noreferrer"
+        // Hidden cards must not receive keyboard focus on wide screens
+        className="underline hover:text-accent sm:invisible sm:group-data-[open=true]:visible"
+      >
+        {link.text}
+      </a>
+      {after}
+    </>
+  )
+}
+
 export default function Projects() {
   const [open, setOpen] = useState(0)
 
   return (
     // Phones: a stack of open cards. From sm up: a row where one card is wide at a time
     <ul className="@container grid gap-4 sm:flex">
-      {projects.map(({ id, title, description, details, image, codeUrl }, index) => (
+      {projects.map(({ id, title, description, link, details, image, codeUrl }, index) => (
         <li
           key={id}
           data-open={index === open}
@@ -43,7 +65,9 @@ export default function Projects() {
           </button>
           {/* A fixed width stops the text from reflowing while the card grows */}
           <div className="px-5.5 pt-2.5 pb-6 transition-opacity duration-250 sm:w-[56cqw] sm:opacity-0 sm:group-data-[open=true]:opacity-100 sm:group-data-[open=true]:delay-200 sm:max-lg:px-3.5">
-            <p className="max-w-[60ch]">{description}</p>
+            <p className="max-w-[60ch]">
+              <Description description={description} link={link} />
+            </p>
             <p className="mt-2 text-muted">{details}</p>
             {codeUrl && (
               <a

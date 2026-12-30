@@ -3,6 +3,8 @@ type Project = {
   id: string
   title: string
   description: string
+  // Words of the description that open a website
+  link?: { text: string; url: string }
   details: string
   // Path of a file in public/, e.g. '/spoonful.jpg'. Empty shows the illustration
   image: string
@@ -15,7 +17,8 @@ export const projects: Project[] = [
     id: 'spoonful',
     title: 'Spoonful',
     description:
-      'A community recipe book with a base collection from an external API. Anyone can search it or find dishes by ingredient, signed-in users vote, comment and save their favourites, and chefs publish their own recipes.',
+      'A community recipe book with a base collection from Recipe API. Anyone can search it or find dishes by ingredient, signed-in users vote, comment and save their favourites, and chefs publish their own recipes.',
+    link: { text: 'Recipe API', url: 'https://recipeapi.io/' },
     details: 'React, Firebase, Docker and Google Kubernetes Engine',
     image: '',
     codeUrl: '',
